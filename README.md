@@ -10,6 +10,10 @@ A lightweight Firefox Manifest V3 extension that extracts `.m3u8` (HLS) stream U
 - **One-click copy** — copy the raw `.m3u8` URL, or a ready-to-run `yt-dlp` or `ffmpeg` command pre-populated with captured `Referer`, `Origin`, and `User-Agent` headers (cookies are never included).
 - **Ephemeral by design** — armed tab state and captured URLs live only in session memory (`browser.storage.session`), clear automatically on top-level navigation, and vanish when the tab or browser closes.
 
+## Installation
+
+Download the latest Mozilla-signed `.xpi` from https://github.com/ianchesal/m3u8-extractor/releases — clicking the `.xpi` asset in Firefox installs it directly.
+
 ## Usage
 
 1. Click the **m3u8-extractor** toolbar icon on the tab you want to inspect.
@@ -46,6 +50,12 @@ npm run check
 1. Run `npm run build`.
 2. Open `about:debugging#/runtime/this-firefox` in Firefox.
 3. Click **Load Temporary Add-on…** and select `dist/manifest.json`.
+
+### Releasing a Signed `.xpi`
+
+1. Bump `version` in both `package.json` and `src/manifest.json` (AMO rejects re-signing an existing version), and merge to `main`.
+2. Tag and push `vX.Y.Z` (for example, `git tag v0.1.0 && git push origin v0.1.0`).
+3. The `Release` workflow verifies the tag matches both version fields, runs `npm run check`, signs via `web-ext sign --channel=unlisted` using the `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` repository secrets, and attaches the signed `.xpi` and `SHA256SUMS.txt` to a GitHub Release.
 
 ## License
 
