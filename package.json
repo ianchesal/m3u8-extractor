@@ -1,0 +1,30 @@
+{
+  "name": "m3u8-extractor",
+  "version": "0.1.0",
+  "description": "Firefox extension that extracts .m3u8 (HLS) stream URLs from webpages",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ianchesal/m3u8-extractor.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint:ext": "web-ext lint --source-dir dist",
+    "package": "npm run build && web-ext build --source-dir dist --artifacts-dir web-ext-artifacts --overwrite-dest",
+    "start:firefox": "npm run build && web-ext run --source-dir dist",
+    "check": "npm run typecheck && npm test && npm run build && npm run lint:ext"
+  },
+  "devDependencies": {
+    "@types/firefox-webext-browser": "^120.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0",
+    "web-ext": "^8.4.0"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "m3u8-extractor",
+  "version": "0.1.0",
+  "description": "Extract .m3u8 (HLS) stream URLs from webpages on demand.",
+  "homepage_url": "https://github.com/ianchesal/m3u8-extractor",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "m3u8-extractor@ianchesal.github.io",
+      "strict_min_version": "120.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["webRequest", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "m3u8-extractor",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "32": "icons/icon.svg"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  }
+}
