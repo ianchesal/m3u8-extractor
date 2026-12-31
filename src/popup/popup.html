@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>m3u8-extractor</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="title-row">
+        <div class="brand">
+          <img src="icons/icon.svg" alt="" class="logo" width="18" height="18" />
+          <h1>m3u8-extractor</h1>
+        </div>
+        <span id="status-pill" class="pill pill-idle">Idle</span>
+      </div>
+      <div class="controls">
+        <button id="btn-arm" class="btn btn-primary" type="button">
+          Start capturing
+        </button>
+        <button id="btn-arm-reload" class="btn btn-secondary" type="button">
+          Start &amp; reload
+        </button>
+        <button id="btn-stop" class="btn btn-danger" type="button" hidden>
+          Stop
+        </button>
+        <button id="btn-clear" class="btn btn-ghost" type="button" hidden>
+          Clear
+        </button>
+      </div>
+    </header>
+
+    <div id="notice" class="notice" role="alert" hidden></div>
+
+    <main id="content" class="content">
+      <div id="empty-state" class="empty-state"></div>
+      <ul id="stream-list" class="stream-list" hidden></ul>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
